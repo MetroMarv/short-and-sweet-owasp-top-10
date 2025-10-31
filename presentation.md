@@ -30,9 +30,25 @@ backgroundImage: url('https://marp.app/assets/hero-background.svg')
 
 * top 10 root causes / symptoms categories of security risks
 * issued every 2 - 4 years
-* latest issue 2021, next 2025 (first 2003)
+* latest issue 2021, next November 2025 (first 2003)
 * authored by group of security experts
 * Referenced via `A<number>:<year>` e.g. A01:2021
+
+---
+
+# CWE vs. CVE
+
+* Common Weakness Enumeration (CWE) - taxonomy of types of software flaws
+  * e.g. Cross Site Scripting
+  * SQL injection
+* Common vulnerabilities and Exposures (CVE) - A list of known specific security vulnerabilities in software
+  * e.g. Log4Shell
+* both published by [Mitre](https://en.wikipedia.org/wiki/Mitre_Corporation)
+
+<!-- _note: 
+* CWE (Common Weakness Enumeration): taxonomy of types of software flaws or weaknesses (e.g. Cross Site Scripting)
+* CVE (Common vulnerabilities and Exposures): A list of known specific security vulnerabilities in software or firmware (E.g. Log4Shell)
+-->
 
 ---
 
@@ -71,13 +87,17 @@ backgroundImage: url('https://marp.app/assets/hero-background.svg')
   * Cross-Site Request Forgery
 * ["unauthorized information disclosure, modification, or destruction of [...] data"](https://owasp.org/Top10/A01_2021-Broken_Access_Control/)
 
+<!-- _note: 
+* missing authorization
+* elevation of priviledges
+-->
 ---
 
 ## [A02 – Cryptographic Failures](https://owasp.org/Top10/A02_2021-Cryptographic_Failures/)
 
 * includes issues like:
   * Broken or Risky Crypto Algorithm
-  * insufficient certificate validation 
+  * insufficient certificate validation
   * use of Hard-coded Password
 
 ---
@@ -96,9 +116,14 @@ backgroundImage: url('https://marp.app/assets/hero-background.svg')
 * ["risks related to design and architectural flaws, with a call for more use of threat modeling, secure design patterns, and reference architectures"](https://owasp.org/Top10/A04_2021-Insecure_Design/)
 * includes issues like:
   * Unprotected Storage of Credentials
+* Self Assessment for your project via [OWASP SAMM](https://owaspsamm.org/)
 
 <!-- _note:
 A secure design can still have implementation defects leading to vulnerabilities that may be exploited. An insecure design cannot be fixed by a perfect implementation as by definition, needed security controls were never created to defend against specific attacks.
+
+Can also be "External Control of File Name or Path"
+
+https://owaspsamm.org/
 -->
 
 ---
@@ -134,6 +159,7 @@ A secure design can still have implementation defects leading to vulnerabilities
   * Download of Code Without Integrity Check
   * insecure CI/CD pipeline
 * Solarwinds hack is an example
+
 <!-- _note:
 * One of the highes weighted impacts among all top 10 as inverified code may get deployed
 * Solarwinds hack:
@@ -142,7 +168,7 @@ A secure design can still have implementation defects leading to vulnerabilities
 
 ---
 
-## [A09 – Security Logging and Monitoring Failures ](https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/)
+## [A09 – Security Logging and Monitoring Failures](https://owasp.org/Top10/A09_2021-Security_Logging_and_Monitoring_Failures/)
 
 * added via survey
 * detect, escalate, and respond to active breaches
@@ -153,6 +179,7 @@ A secure design can still have implementation defects leading to vulnerabilities
 <!-- _note:
 * challenging to test (mostly through interviews)
 * added via the survey among the security researchers
+* "Auditable events, such as logins, failed logins, and high-value transactions, are not logged."
 -->
 
 ---
@@ -163,9 +190,22 @@ A secure design can still have implementation defects leading to vulnerabilities
 * attackers abuse the server to make requests as a trusted party
 
 <!-- _note:
-* 
+* The severity of SSRF is becoming higher due to cloud services and the complexity of architectures.
+* Example customer project, where only calls to public API required authorization
+* Kubernetes network policies, OIDC token exchange
 -->
 
+---
+
+## Mitigation
+
+* [Static application security testing (SAST)](https://owasp.org/www-community/Source_Code_Analysis_Tools)
+  * e.g. Sonar, FindBugs, GitHub, GitLab
+* [Software composition analysis (SCA)]() checking libraries/Docker layers, etc.
+  * e.g. Snyk, OWASP Dependency Check
+* [Dynamic application security testing (DAST)]() audits the running app
+  * e.g. Zap
+* Security Audits
 
 ---
 
